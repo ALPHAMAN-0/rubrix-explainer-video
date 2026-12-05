@@ -1,0 +1,15 @@
+# 11. Risks and technical debt
+
+This section lists the real gaps found in the code and the repository, highest priority first. Nothing here was run; each item comes from reading the files named in its evidence column.
+
+| ID | Risk or debt | Evidence | Impact | Suggested mitigation |
+|----|--------------|----------|--------|----------------------|
+| R-01 | No automated tests or checks. A change to timing or layout is only seen by a person previewing it. | `package.json` has no test script; no test files are tracked | Regressions reach the final MP4 unnoticed | Add a check that renders a few frames and fails on error, run by hand or in CI |
+| R-02 | Timings come from subtitles and a silence map, not from audio alignment. A new voice-over needs the same manual work. | `PROGRESS.md` (section 2, timing line); `src/timing.json`; no timing script in the repo | Captions and animations drift if the narration is re-recorded | Generate `src/timing.json` with a forced aligner, and keep the script in the repo |
+| R-03 | Subtitle points recorded as not verified: the figure 56,259 at 0:04, the time phrase at 0:24, the model name at 1:13 and the SDG target code at 2:33. | `PROGRESS.md` (section 3, doubts list); `src/corrections.json` | A wrong figure, name or target code may be shown or spoken | Check each against the source and record the result in `src/corrections.json` |
+| R-04 | The scene tables disagree. The README and `PROGRESS.md` list 16 scenes with different times. The code has 19 scene components with other windows. | `README.md` (Scene list); `PROGRESS.md` (section 4); `src/scenes/*.tsx` (`Scene from` and `to`) | Readers use the wrong times when they edit a scene | Regenerate the README table from the `Scene` windows in the code |
+| R-05 | The 9:16 layout is not finished. The layout has a 9:16 zone, but scene coordinates are set for 16:9. | `src/config.ts` (comment), `src/layout.ts`, `README.md` (Customising) | Switching `RATIO` gives a broken portrait video | Rearrange the scenes for 9:16, or document 16:9 as the only ratio |
+| R-06 | Two lock files, and a placeholder line in the pnpm workspace file. | `package-lock.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml` (`allowBuilds: esbuild: set this to true or false`) | npm and pnpm may install different versions; the pnpm setting is not decided | Keep one lock file for the chosen package manager; replace the placeholder with `true` or `false` |
+| R-07 | The Remotion licence is not free for larger companies. | `README.md` (Credits) | A commercial use would need a company licence | Check the licence before any commercial use |
+| R-08 | The Node.js version is stated in the README but not enforced. | `README.md` (Requirements); `package.json` has no `engines` field | An old runtime fails later and less clearly | Add an `engines` field to `package.json` |
+| R-09 | Type checking is loose and no script runs it. | `tsconfig.json` (`strict: false`, `noEmit: true`); no `typecheck` script | Type errors in scene code are not reported before a render | Add a `typecheck` script, and consider `strict: true` |

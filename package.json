@@ -1,0 +1,23 @@
+{
+  "name": "rubrics-explainer",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Explainer out/video.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p --audio-codec=aac",
+    "still": "remotion still src/index.ts Explainer out/still.png"
+  },
+  "dependencies": {
+    "@fontsource/hind-siliguri": "5.3.0",
+    "@fontsource/plus-jakarta-sans": "5.3.0",
+    "@remotion/cli": "4.0.548",
+    "@remotion/paths": "4.0.548",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.8",
+    "typescript": "5.8.3"
+  }
+}
